@@ -1,0 +1,31 @@
+/* User stylesheet for EPUB (and other reflowable docs) via zathura-pdf-mupdf.
+   Applied on top of each book's own CSS when the document is opened.
+   Static Newsreader faces are used because MuPDF does not select weights
+   from variable fonts (bold would be faked). */
+
+@font-face {
+    font-family: "Newsreader";
+    src: url(@HOME@/.config/zathura/fonts/Newsreader-Regular.ttf) format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url(@HOME@/.config/zathura/fonts/Newsreader-Bold.ttf) format("truetype");
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url(@HOME@/.config/zathura/fonts/Newsreader-Italic.ttf) format("truetype");
+    font-weight: normal;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url(@HOME@/.config/zathura/fonts/Newsreader-BoldItalic.ttf) format("truetype");
+    font-weight: bold;
+    font-style: italic;
+}
+
+* { font-family: "Newsreader", serif !important; }

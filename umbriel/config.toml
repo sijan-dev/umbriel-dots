@@ -1,0 +1,213 @@
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+[appearance]
+prefer_no_csd = true
+border_width = 0
+corner_radius = 6
+drag_opacity = 1.0
+
+[appearance.blur]
+radius = 3
+
+[overview]
+background_blur = true
+workspace_wallpaper = false
+
+[colors.overview]
+workspace_background = "#00000000"
+
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORM = "wayland"
+
+[output.eDP-1]
+mode = "1366x768@60"
+position = [0, 0]
+scale = 1
+min_workspaces = 3
+
+[input]
+middle_click_paste = false
+
+[input.keyboard]
+options = "caps:swapescape"
+
+[input.touchpad]
+natural_scroll = true
+
+[input.mouse]
+natural_scroll = true
+accel_profile = "flat"
+
+# [input.focus]
+# follows_mouse = "sloppy"
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+D" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+C" = { action = "spawn zeditor", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle" }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center" }
+"Mod+B" = { action = "spawn helium-browser", repeat = false }
+"Mod+O" = { action = "spawn helium-browser https://chatgpt.com", repeat = false }
+"Mod+E" = { action = "spawn luciole" }
+"Mod+Slash" = { action = "spawn pavucontrol", repeat = false }
+"Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper" }
+"Mod+P" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard" }
+"Mod+N" = { action = "spawn kitty -e nvim", repeat = false }
+"Mod+Shift+B" = { action = "spawn kitty -e btop", repeat = false }
+"Mod+Shift+O" = { action = "spawn kitty -e opencode", repeat = false }
+"Mod+Shift+H" = { action = "spawn kitty -e herdr", repeat = false }
+"Alt+M" = { action = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:wallpapers", repeat = false }
+# "Alt+Space" = { action = "spawn noctalia msg wallpaper-random", repeat = false }
+"Alt+Space" = { action = "spawn noctalia msg panel-toggle theblackdon/theme-switcher:carousel", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+x" = { action = "spawn noctalia msg panel-toggle session" }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+J" = "window-focus-left"
+"Mod+K" = "window-focus-right"
+"Mod+Alt+Left" = "column-move-left"
+"Mod+Alt+Down" = "window-move-down"
+"Mod+Alt+Up" = "window-move-up"
+"Mod+Alt+Right" = "column-move-right"
+
+"Mod+Comma" = { action = "spawn $HOME/.config/umbriel/scripts/float.sh", repeat = false }
+"Mod+M" = { action = "spawn sonora", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+BracketLeft" = "window-consume-left"
+"Mod+BracketRight" = "window-consume-right"
+"Mod+Ctrl+BracketLeft" = "window-consume-from-left"
+"Mod+Ctrl+BracketRight" = "window-consume-from-right"
+
+"Mod+WheelUp" = { action = "workspace-previous" }
+"Mod+WheelDown" = { action = "workspace-next" }
+"Mod+W" = { action = "overview-toggle", repeat = false }
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+
+[layout]
+extent_presets = [0.333, 0.5, 0.667]
+gap = 3
+
+[layout.struts]
+top = 1
+bottom = 1
+left = 1
+right = 1
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+center_underfull_strip = false
+
+[[window_rule]]
+blur = false
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = false
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole-chooser"
+default_floating = true
+default_floating_size_px = { width = 900, height = 600 }
+
+
+# [[window_rule]]
+# match.app_id = "luciole"
+# default_floating = true
+# default_floating_size_px = { width = 900, height = 600 }
+#
+[[window_rule]]
+match.app_id = 'org.pulseaudio.pavucontrol'
+default_floating = true
+default_floating_size_px = { width = 900, height = 600 }
+
+# [[window_rule]]
+# match.app_id = "^kitty$"
+# default_floating_size_px = { width = 1000, height = 600 }
+# default_floating = true
+
+# [[window_rule]]
+# match.app_id = "^(helium-browser|helium)$"
+# blur = true
+# opacity = 0.95
+# default_maximize = true
+
+[[window_rule]]
+match.app_id = "^org.pwmt.zathura$"
+opacity = 1.0
+
+[[window_rule]]
+match.app_id = "^dev.zed.Zed$"
+opacity = 0.95
+blur = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[input.cursor]
+size = 20
+theme = "CK-Icons"
+

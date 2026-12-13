@@ -1,0 +1,66 @@
+include noctaliarc
+
+# Opaque backgrounds: override the rgba() transparency in noctaliarc
+# (default-bg 0.8 alpha, recolor-lightcolor/index-bg 0 alpha). Placed after
+# the include so regenerating noctaliarc won't reintroduce transparency.
+set default-bg "#000000"
+set recolor-lightcolor "#000000"
+set index-bg "#000000"
+
+set selection-clipboard clipboard
+set adjust-open "best-fit"
+set pages-per-row 1
+set statusbar-h-padding 10
+set statusbar-v-padding 5
+set window-title-basename true
+set window-title-page true
+
+# Night mode by default (recolor using the noctaliarc colors included
+# above); Ctrl+R toggles it temporarily for the current session.
+set recolor true
+
+# Smooth scrolling, Evince-like. GTK4 touchpad/wheel scrolling is already
+# smooth; these make keyboard scrolling glide the same way (animated
+# GtkScrolledWindow step, amount = scroll-step) instead of jumping.
+# Upstream 2026.02+ provides smooth-up/smooth-down scroll arguments
+# (the old `feedkeys "<C-Down>"` workaround no longer works there).
+set scroll-step 40
+map j scroll smooth-down
+map k scroll smooth-up
+map <Down> scroll smooth-down
+map <Up> scroll smooth-up
+map <C-Down> scroll smooth-down
+map <C-Up> scroll smooth-up
+map [fullscreen] j scroll smooth-down
+map [fullscreen] k scroll smooth-up
+map [fullscreen] <Down> scroll smooth-down
+map [fullscreen] <Up> scroll smooth-up
+map [presentation] j scroll smooth-down
+map [presentation] k scroll smooth-up
+map [presentation] <Down> scroll smooth-down
+map [presentation] <Up> scroll smooth-up
+
+# Pagination: ] / [ next/previous page (J/K and PgDn/PgUp defaults unchanged)
+map ] navigate next
+map [ navigate previous
+map [fullscreen] ] navigate next
+map [fullscreen] [ navigate previous
+map [fullscreen] <Right> navigate next
+map [fullscreen] <Left> navigate previous
+map [presentation] ] navigate next
+map [presentation] [ navigate previous
+map [presentation] <Right> navigate next
+map [presentation] <Left> navigate previous
+
+# Open file chooser dialog, Evince-style (overrides default Ctrl+O
+# jumplist-backward; Ctrl+I jumplist-forward unchanged)
+map <C-o> file_chooser
+
+# Half/full-page scrolling (Space, Ctrl+f/b, Ctrl+d/u) stops at page
+# boundaries like Evince; overlap keeps some context when not crossing.
+set scroll-page-aware true
+set scroll-full-overlap 0.1
+
+# Toggle bottom status bar (b = bar; Ctrl+n is also the built-in default)
+map b toggle_statusbar
+map [fullscreen] b toggle_statusbar
